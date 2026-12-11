@@ -118,3 +118,26 @@ Afinar a bateria, montar e regular o kit e tocar músicas gravadas de verdade. *
 ## Nota da implementação (2026-12-10)
 
 Ficaram fora do app, por enquanto, o *inverted flam tap*, o *double ratamacue* e o *drag paradiddle*: o manulado exato não foi conferido na folha oficial da PAS, e a regra da casa é não inventar. Entram quando a folha for conferida. No lugar deles: pataflafla (17) e flam paradiddle-diddle com toque simples em swing (18).
+
+## MCB — Método Completo de Bateria (transcrição em andamento, 2026-12-10)
+
+A transcrição feita pelo Codex está em `docs/Modelos/mcb/` (fora do repositório público, porque a apostila é protegida). Até agora estão transcritas as páginas 1–30. Pelo índice original da apostila, ela cobre e pode servir de fonte para:
+
+| Assunto na MCB | Pág. impressa | Uso na trilha |
+|---|---|---|
+| Sistema do "Ti-que-ta-que" (leitura rítmica, compasso composto) | 6–13 | Leitura (níveis 1–4) e 6/8 (nível 11) |
+| Postura, praticável, posições das baquetas, toque de pulso e de dedos | 14–24 | Aquecimento e lições de mãos (níveis 1–2) |
+| Sincronização das mãos, acentuação, controle dos toques | 18–30 | Toque simples e acentos (níveis 1–3) |
+| Toque duplo, rulo aberto, rulos em base ternária, rulo cortado, cerrado | 34–48 | Toque duplo e rulos (níveis 2, 6, 14) |
+| Combinação de toques simples e duplos | 49 | Paradiddles (nível 3 em diante) |
+| Apojatura simples (= flam) e dupla (= drag), ornamentos de 3 e 4 notas | 52–56 | Flams e drags (níveis 8, 10, 17, 18) |
+| A bateria no pentagrama | 64 | Leitura de partitura de bateria |
+| Coordenação e independência | 71 | Independência (níveis 13–15) |
+| Ritmos populares nacionais e estrangeiros | 81 | Samba, baião, bossa e outros |
+| Modelos de breques e viradas; sugestões para solos | 89–90 | Viradas de samba e baião (ainda sem fonte); solos (nível 18) |
+
+**Pendente:** quando as páginas 31–91 estiverem transcritas:
+- conferir os ritmos populares (p. 81) e as viradas (p. 89) para as viradas de samba e de baião;
+- conferir as apojaturas (p. 52–56) para o drag paradiddle e o double ratamacue.
+
+O *inverted flam tap* não aparece no índice da MCB. Ele continua dependendo da folha oficial da PAS.

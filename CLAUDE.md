@@ -38,6 +38,8 @@ Leia também: `docs/curriculo.md` (20 níveis, com a fonte de cada item, e as de
 | `buildLesson`, `buildTreino`, `buildRev`, `vLesson`, `renderAct` | Motor de lições (passos `info`, `warm`, `see`, `play`, `ear`, `earx`, `mont`, `quiz`); fases `ready`/`run`/`seen`/`judge`. Com microfone ligado, o "judge" mostra "% das batidas no tempo"; sem ele, "Saiu limpo?" |
 | `S`, `blank()`, `save()`, `fixS` | Estado do aluno (`rud`, `grv`, `fil`, `ler`, `ouv`, `best`, `mic`, `view`, `comp`…) |
 | `FB`, `grp*`, `vDisputa`, `vJoin` | Disputa no Firebase **`trilha-guitarra`** (mesmo projeto e placar `g/{código}/m/{uid}` da guitarra, com `inst:'bateria'`). Se a regra ainda não aceitar `inst`, `grpPush` grava sem ele |
+| `rudExplain`, passo `explain` | "Entender" (1º passo do rudimento): demo devagar com a explicação de cada tempo; partitura com D/E sob as notas |
+| `PCAT`, `pracGroups`, `GSTY` | Praticar: cards (Levadas, Mãos, Viradas, Quiz) → grupos que abrem e fecham (`UI.pcat`, `UI.pgrp`, ações `pcat`/`pgrp`); mãos agrupadas por `FAM` (família PAS) |
 | `mascot(mode,w)` | Mascote: caixa com rosto, bracinhos e baquetas (`idle`, `hop`, `cheer`). Ícones em `icons/` gerados dele |
 | `vHome`, `vPrac`, `vMetro`, `vEu`, `vProva`, `vPais` | Telas |
 | `A` | Ações de clique (`data-act` + `data-arg`) |
@@ -46,10 +48,12 @@ O `index.html` é montado a partir de partes durante o desenvolvimento, mas o ar
 
 ## Pendências
 
-1. **Publicar** (repositório `trilha-bateria` no GitHub Pages) — só com o OK do pai.
-2. **Regras do Firestore** com `'inst'` (`docs/firestore.rules`): o pai publica pelo console.
-3. **App da guitarra:** etiqueta do instrumento no ranking, `inst:'guitarra'`, link do app da bateria no convite (ver `docs/banco-de-dados.md`).
-4. Currículo: viradas de samba/bossa e baião ainda com fonte a confirmar (marcadas em `docs/curriculo.md`).
+1. Publicado em https://fcaredes.github.io/trilha-bateria/ (repositório `fcaredes/trilha-bateria`, branch `main`). Para publicar de novo: aumentar `VERSION`, commit e `git push`. `docs/Modelos/` (apostilas) fica fora do git.
+2. **Regras do Firestore** com `'inst'` (`docs/firestore.rules`): o pai publica pelo console (não há `firebase` CLI nesta máquina).
+3. **App da guitarra:** prompt pronto em `docs/mudancas-app-guitarra.md`.
+4. Currículo: viradas de samba/baião, drag paradiddle e double ratamacue esperam a transcrição da MCB (`docs/Modelos/mcb/`, páginas 31–91; mapa no fim de `docs/curriculo.md`).
+
+Regras de mão (destro): prato com a direita; caixa, aro e ghost notes com a esquerda quando a levada tem prato (`mkBars`). No kit, cada peça tem chip D (direita) e E (esquerda); os pés aparecem como sola em cima do pedal.
 
 ## Testes
 
