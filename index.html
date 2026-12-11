@@ -602,6 +602,16 @@ a{color:var(--pri);font-weight:700}
 .metw .hs{flex-wrap:wrap;overflow:visible;justify-content:center}
 .hs button{display:inline-flex;align-items:center;gap:4px}.hs button svg{width:14px;height:14px;flex:none}
 .hs button:disabled{opacity:.55;background:var(--card)}
+/* uma cor fixa por mão: D = tinta, E = laranja; a batida da vez ganha anel dourado */
+.hd{opacity:.45}.hd b,.hd small{color:#fff!important}#hcD{background:#1d1416;border-color:#1d1416}#hcE{background:#ea580c;border-color:#ea580c}
+.hd.on{opacity:1;box-shadow:0 0 0 5px #ffc928;transform:scale(1.08)}#hcD.on{background:#1d1416;border-color:#1d1416}#hcE.on{background:#ea580c;border-color:#ea580c}
+.kit .hc.E circle{fill:#ea580c}.kit .hc.pe .pec{fill:#c2410c}.kit .hc.pe circle:first-child{fill:none}
+.expl .wD{color:#1d1416}.expl .wE{color:#ea580c}.expl .wa{font-size:1.3em;font-weight:900}.expl span{padding:0 2px;border-bottom:3px solid transparent}.expl span.cw{border-bottom-color:#ffc928;background:#fff6d6;border-radius:4px}
+.gr span{font-size:13px}.gh0 i{font-size:14px}
+.agh .chev{font-size:20px;width:40px;height:40px;display:grid;place-items:center}
+.ag .tag{background:#fff1e6;color:#c2410c}.ag .tag.ok{background:#ffc928;color:#1d1416}
+.pre button{min-height:40px}
+.hs button{flex-wrap:wrap;justify-content:center}.hs .lvn{flex-basis:100%;font-size:11px;font-weight:700;line-height:1;text-align:center}
 
 </style>
 
@@ -653,8 +663,8 @@ const G={
  bai2:{n:'Baião com o chimbal',sub:4,beats:2,meter:'2/4',b:'baiao',bpm:[76,100],v:{H:'xxXxxxXx',K:'x..xx...',P:'..x...x.'},lead:'Mão direita em semicolcheias, destacando de leve o contratempo (>).'},
  bai3:{n:'Baião na condução',sub:4,beats:2,meter:'2/4',b:'baiao',bpm:[80,104],v:{R:'xxXxxxXx',X:'...x...x',K:'x..x..x.',P:'..x...x.'},lead:'A mão vai para a condução, o aro entra e o bumbo muda de desenho.'},
  shf:{n:'Shuffle',sub:3,beats:4,b:'shuffle',bpm:[70,90],v:{H:'x.xx.xx.xx.x',S:'...x.....x..',K:'x.....x.....'},lead:'Cada tempo dividido em 3. O chimbal toca a 1ª e a 3ª: "tum… da, tum… da".'},
- hlf:{n:'Half-time',sub:4,beats:4,b:'rock',bpm:[70,90],v:{H:'x.x.x.x.x.x.x.x.',S:'........x.......',K:'x......x..x.....'},lead:'A caixa só no 3: a música parece andar na metade da velocidade.'},
- hsh:{n:'Half-time shuffle',sub:3,beats:4,b:'shuffle',bpm:[80,100],v:{H:'x.xx.xx.xx.x',S:'......x.....',K:'x....x......'},lead:'Shuffle com a caixa só no 3.'},
+ hlf:{n:'Half-time (meio tempo)',sub:4,beats:4,b:'rock',bpm:[70,90],v:{H:'x.x.x.x.x.x.x.x.',S:'........x.......',K:'x......x..x.....'},lead:'A caixa só no 3: a música parece andar na metade da velocidade.'},
+ hsh:{n:'Half-time shuffle (meio tempo)',sub:3,beats:4,b:'shuffle',bpm:[80,100],v:{H:'x.xx.xx.xx.x',S:'......x.....',K:'x....x......'},lead:'Shuffle com a caixa só no 3.'},
  bos:{n:'Bossa nova',sub:4,beats:4,bars:2,b:'bossa',bpm:[66,84],v:{H:r2('x.x.x.x.x.x.x.x.',2),X:'x.....x.....x.......x.....x.....',K:r2('x.....x.x.....x.',2),P:r2('....x.......x...',2)},lead:'Desenho de 2 compassos no aro. Bumbo bem leve, chimbal de pé no 2 e no 4.'},
  dsc:{n:'Disco',sub:4,beats:4,b:'disco',bpm:[96,116],v:{H:'x.o.x.o.x.o.x.o.',S:'....x.......x...',K:'x...x...x...x...'},lead:'Bumbo em todo tempo e chimbal aberto no contratempo.'},
  dsp:{n:'Funk com caixa deslocada',sub:4,beats:4,b:'funk',bpm:[76,92],v:{H:'x.x.x.x.x.x.x.x.',S:'....x.........x.',K:'x.x.......x.....'},lead:'A segunda caixa sai do 4 e vai para o "e" do 4.'},
@@ -962,8 +972,8 @@ const hz=m=>440*2**((m-69)/12);
 /* ===================== desenho do kit visto de cima (destro: chimbal à esquerda, condução à direita) ===================== */
 const KIT={C:[66,58,36],R:[290,62,40],H:[44,160,30],T:[146,72,26],U:[214,72,28],S:[120,176,33],F:[284,176,36]};
 function kitSVG(){const cym=(p)=>{const [x,y,r]=KIT[p];return `<g class="pc cym" id="pc${p}"><ellipse cx="${x+3}" cy="${y+5}" rx="${r}" ry="${r*.92}" fill="#1d1416" opacity=".10"/><circle class="b" cx="${x}" cy="${y}" r="${r}"/><path class="s" d="M${x} ${y-r}A${r} ${r} 0 0 1 ${x} ${y+r}A${r*.55} ${r} 0 0 0 ${x} ${y-r}z"/>${[.75,.5].map(k=>`<circle cx="${x}" cy="${y}" r="${r*k}" fill="none" class="gv"/>`).join('')}<circle class="bell" cx="${x}" cy="${y}" r="${r*.2}"/><path class="l" d="M${x-r*.62} ${y-r*.5}A${r*.8} ${r*.8} 0 0 1 ${x-r*.12} ${y-r*.78}"/>${hc(x+r*.66,y-r*.66,'D')}${hc(x-r*.66,y-r*.66,'E')}</g>`};
- const drum=(p)=>{const [x,y,r]=KIT[p];return `<g class="pc drm" id="pc${p}"><ellipse cx="${x+3}" cy="${y+6}" rx="${r+4}" ry="${r+2}" fill="#1d1416" opacity=".12"/><circle class="rim" cx="${x}" cy="${y}" r="${r+4}"/><path class="rims" d="M${x} ${y-r-4}A${r+4} ${r+4} 0 0 1 ${x} ${y+r+4}A${r*.6} ${r+4} 0 0 0 ${x} ${y-r-4}z"/><circle class="b" cx="${x}" cy="${y}" r="${r}"/><path class="s" d="M${x+r*.2} ${y-r*.98}A${r} ${r} 0 0 1 ${x+r*.2} ${y+r*.98}A${r*.75} ${r} 0 0 0 ${x+r*.2} ${y-r*.98}z"/><path class="l" d="M${x-r*.7} ${y-r*.35}A${r*.78} ${r*.78} 0 0 1 ${x-r*.25} ${y-r*.72}"/>${p==='S'?`<circle class="xr" id="pcX" cx="${x}" cy="${y}" r="${r+4}"/><rect x="${x-r-9}" y="${y-5}" width="7" height="10" rx="2" fill="#5b4a44"/>`:''}${hc(x+r*.72,y-r*.72,'D')}${hc(x-r*.72,y-r*.72,'E')}</g>`};
- const hc=(x,y,c,m)=>`<g class="hc ${c}" transform="translate(${x} ${y})"><g class="hci"><circle r="15"/>${c==='pe'?`<g transform="scale(${m?-1:1} 1)"><path d="M-2.5 -9c3.4 0 5 3 4.6 7.5-.3 3-1.3 4.6-1.1 7.4.2 2.2-1 4.1-3.2 4.1s-3.6-1.9-3.3-4.6c.4-3.4-1.5-5.4-1.3-8.6.3-3.6 1.9-5.8 4.3-5.8z" fill="#fff"/><circle cx="4.6" cy="-6.6" r="1.6" fill="#fff"/></g>`:`<text y="5.5">${c}</text>`}</g></g>`;
+ const drum=(p)=>{const [x,y,r]=KIT[p];return `<g class="pc drm" id="pc${p}"><ellipse cx="${x+3}" cy="${y+6}" rx="${r+4}" ry="${r+2}" fill="#1d1416" opacity=".12"/><circle class="rim" cx="${x}" cy="${y}" r="${r+4}"/><path class="rims" d="M${x} ${y-r-4}A${r+4} ${r+4} 0 0 1 ${x} ${y+r+4}A${r*.6} ${r+4} 0 0 0 ${x} ${y-r-4}z"/><circle class="b" cx="${x}" cy="${y}" r="${r}"/><path class="s" d="M${x+r*.2} ${y-r*.98}A${r} ${r} 0 0 1 ${x+r*.2} ${y+r*.98}A${r*.75} ${r} 0 0 0 ${x+r*.2} ${y-r*.98}z"/><path class="l" d="M${x-r*.7} ${y-r*.35}A${r*.78} ${r*.78} 0 0 1 ${x-r*.25} ${y-r*.72}"/>${p==='S'?`<circle class="xr" id="pcX" cx="${x}" cy="${y}" r="${r+4}"/>`:''}${hc(x+r*.72,y-r*.72,'D')}${hc(x-r*.72,y-r*.72,'E')}</g>`};
+ const hc=(x,y,c,m)=>`<g class="hc ${c}" transform="translate(${x} ${y})"><g class="hci"><circle r="15"/>${c==='pe'?`<circle r="21" class="pec"/><g transform="scale(${m?-1:1} 1)" fill="#fff8ee"><path d="M-1 -6c4.5 0 6.5 3.5 6 8-.4 3.2-1.8 4.6-1.6 7.4.2 2.6-1.4 4.6-4 4.6s-4.2-2.1-3.9-5c.4-3.6-1.6-5.4-1.4-9 .3-3.8 2.3-6 4.9-6z"/><circle cx="-3.6" cy="-10.5" r="2.6"/><circle cx=".6" cy="-12.6" r="2.2"/><circle cx="4.3" cy="-11.6" r="2"/><circle cx="7.2" cy="-9.2" r="1.8"/><circle cx="9.2" cy="-6" r="1.6"/></g>`:`<text y="5.5">${c}</text>`}</g></g>`;
  const pedal=(x,y)=>`<path d="M${x-7} ${y}h14l3 30a5 5 0 0 1-5 5.5h-10a5 5 0 0 1-5-5.5z" fill="#1d1416" opacity=".1" transform="translate(2 3)"/><path class="pedal" d="M${x-7} ${y}h14l3 30a5 5 0 0 1-5 5.5h-10a5 5 0 0 1-5-5.5z"/><path d="M${x+2} ${y+1}h5l3 30a5 5 0 0 1-3 4.4z" fill="#5b4a44"/><rect x="${x-6}" y="${y+26}" width="12" height="8" rx="3" fill="#3b2a24"/><path d="M${x-4} ${y+5}h7M${x-4} ${y+10}h7M${x-4} ${y+15}h7" stroke="#8a7a74" stroke-width="1.6" stroke-linecap="round"/>`;
  const lab=(p,x,y)=>`<text class="kl" x="${x}" y="${y}">${PC[p].sh}</text>`;
  return `<svg class="kit" viewBox="0 0 340 256" role="img" aria-label="Bateria vista de cima">
@@ -1038,11 +1048,11 @@ function drumCele(){const c=M.ctx;if(!c)return;try{Bd.init(c);const t=c.currentT
 
 /* "Entender": diz em palavras o que as mãos fazem em cada tempo */
 function rudExplain(ex,b){const tk=ex.tok.slice(b*ex.sub,b*ex.sub+ex.sub),hs=tk.map(t=>tokHit(t,'S'));let dbl=false,ac=false,gr=null;
- const w=hs.map((h,j)=>{if(!h)return '<em>pausa</em>';if(j&&hs[j-1]&&hs[j-1].h===h.h)dbl=true;if(h.d>1.2)ac=true;if(h.gr)gr=h.gr;const n=h.h==='D'?'direita':'esquerda';return h.d>1.2?`<b>${n.toUpperCase()}</b>`:n});
- const tips=[];if(dbl)tips.push('Duas seguidas com a mesma mão: deixe a baqueta quicar');if(ac)tips.push('A palavra grande é forte (acento), as outras baixinho');
+ const w=hs.map((h,j)=>{if(!h)return '<em>pausa</em>';if(j&&hs[j-1]&&hs[j-1].h===h.h)dbl=true;if(h.d>1.2)ac=true;if(h.gr)gr=h.gr;const n=h.h==='D'?'direita':'esquerda';return `<span id="ew${j}" class="w${h.h}${h.d>1.2?' wa':''}">${n}</span>`});
+ const tips=[];if(dbl)tips.push('Duas seguidas com a mesma mão: deixe a baqueta quicar');if(ac)tips.push('A palavra maior é a forte (acento); as outras, baixinho');
  if(gr)tips.push({f:'Flam: a outra mão bate um tiquinho antes, bem baixo',r:'Drag: duas batidinhas da outra mão antes',z:'Buzz: aperte a baqueta no couro e deixe rolar'}[gr]);
  if(ex.sub===3)tips.push('Três por tempo (tercina): conte "1-e-a"');
- return `<div><small>Tempo ${b+1}</small>${w.join(' · ')}</div>${tips.length?`<p>${tips.join('. ')}.</p>`:''}`}
+ return `<div><small>Tempo ${b+1}</small>${w.join(' ')}</div>${tips.length?`<p>${tips.join('. ')}.</p>`:''}`}
 
 function tone(f){let c=M.ctx;try{if(!c){c=M.ctx=new(window.AudioContext||window.webkitAudioContext)()}c.resume()}catch(e){return}const t=c.currentTime+.02;
  [[1,.5],[2,.18],[3,.08]].forEach(([h,v])=>{const o=c.createOscillator(),g=c.createGain();o.type=h===1?'triangle':'sine';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+2.2)})}
@@ -1120,7 +1130,7 @@ function playerStep(s){const ex=P.ex,per=exSteps(ex),CI=per,ci=$('ci');
  if(ex.rud){document.querySelectorAll('.stk .cur').forEach(e=>e.classList.remove('cur'));const sk=$('sk'+i);if(sk)sk.classList.add('cur');const h=hs[0];
   ['D','E'].forEach(x=>{const c=$('hc'+x);if(c){c.classList.remove('pu');c.classList.toggle('on',!!h&&h.h===x);if(h&&h.h===x){c.getBoundingClientRect();c.classList.add('pu')}}});
   {const st=$('stw');if(st){const r=st.querySelector('.scur'),w=(340-56)/exSteps(ex);if(r)r.setAttribute('x',46+i*w);else st.innerHTML=staffSVG(ex,bi,{cur:i})}}
-  {const xe=$('expl');if(xe&&P.explain&&i%ex.sub===0){xe.innerHTML=rudExplain(ex,Math.floor(i/ex.sub));xe.classList.add('on')}}
+  {const xe=$('expl');if(xe&&P.explain){if(i%ex.sub===0){xe.innerHTML=rudExplain(ex,Math.floor(i/ex.sub));xe.classList.add('on')}xe.querySelectorAll('.cw').forEach(e=>e.classList.remove('cw'));const ew=$('ew'+(i%ex.sub));if(ew)ew.classList.add('cw')}}
   if(h&&(h.h==='D'||h.h==='E')){const o=h.h==='D'?'E':'D',re=(id,c)=>{const e=$(id);if(e){e.classList.remove('hit','ac','gr');e.getBoundingClientRect();e.classList.add(...c)}};
    {const oe=$('hd'+o);if(oe&&!h.gr)oe.classList.remove('hit','ac')}re('hd'+h.h,h.d>1.2?['hit','ac']:['hit']);re('fx'+h.h,h.d>1.2?['hit','ac']:['hit']);if(h.gr)re('hd'+o,['gr'])}}
  else{document.querySelectorAll('.pc.hit,.pc.nx').forEach(e=>e.classList.remove('hit','nx'));
@@ -1355,7 +1365,7 @@ function vPrac(){if(UI.pfull)return vPracFull();
  const k=UI.pcat,{st,D,grp}=pracGroups(k),keys=Object.keys(grp);if(!keys.includes(UI.pgrp))UI.pgrp=keys[0];
  return `<div class="wrap"><div class="pfh"><button class="x" data-act="pcat" data-arg="" aria-label="Voltar para Praticar">${svgI('x')}</button><h2>${PCAT[k].n}</h2></div>
  ${keys.length?'':'<p class="muted">Ainda nada liberado aqui. Siga a Trilha!</p>'}
- <div class="acc">${keys.map(g=>{const op=UI.pgrp===g,ids=grp[g],dn=ids.filter(id=>S[st][id]).length;return `<div class="ag${op?' op':''}"><button class="agh" data-act="pgrp" data-arg="${esc(g)}" aria-expanded="${op}"><span class="pi">${svgI(PCAT[k].ic)}</span><b>${esc(g)}</b><small>${ids.length} · ${dn} dourad${k==='m'?'os':'as'}</small><span class="chev" aria-hidden="true">▾</span></button>
+ <div class="acc">${keys.map(g=>{const op=UI.pgrp===g,ids=grp[g],dn=ids.filter(id=>S[st][id]).length;return `<div class="ag${op?' op':''}"><button class="agh" data-act="pgrp" data-arg="${esc(g)}" aria-expanded="${op}"><span class="pi">${svgI(PCAT[k].ic)}</span><b>${esc(g)}</b><small>${ids.length} ${{g:'levadas',m:'rudimentos',f:'viradas'}[k]} · ${dn} dourad${k==='m'?'os':'as'}</small><span class="chev" aria-hidden="true">▾</span></button>
   ${op?`<div class="list">${ids.map(id=>`<button class="item" data-act="popen" data-arg="${k}:${id}"><span>${esc(D(id).n)}</span><span class="tag ${S[st][id]?'ok':''}">${S[st][id]?'dourad'+(k==='m'?'o':'a'):'praticar'}</span></button>`).join('')}</div>`:''}</div>`}).join('')}</div></div>`}
 function vPracFull(){const ex=P.ex;return `<div class="wrap pf"><div class="pfh"><button class="x" data-act="pexit" aria-label="Voltar">${svgI('x')}</button><h2>${esc(ex.n)}</h2></div>
  ${playerHTML()}
@@ -1367,9 +1377,9 @@ function vMetro(){const mt=METERS[UI.meter];return `<div class="wrap metw"><h1 s
  <div class="mbig"><button class="bb" data-act="pbpm" data-arg="-1" aria-label="Menos 1">−</button><div class="bv"><b id="bpmv">${UI.pbpm}</b><small>bpm</small></div><button class="bb" data-act="pbpm" data-arg="1" aria-label="Mais 1">+</button></div>
  <div class="pre">${[60,70,80,90,100,120].map(v=>`<button class="${UI.pbpm===v?'on':''}" data-act="pset" data-arg="${v}">${v}</button>`).join('')}</div>
  <div class="beats big" id="beats">${'<i></i>'.repeat(mt.n)}</div>
- <div class="hs">${Object.keys(METERS).map(k=>`<button class="${UI.meter===k?'on':''}" data-act="pmeter" data-arg="${k}" ${meterOk(k)?'':'disabled'}>${meterOk(k)?k:svgI('lock')+k}</button>`).join('')}</div>
+ <div class="hs">${Object.keys(METERS).map(k=>`<button class="${UI.meter===k?'on':''}" data-act="pmeter" data-arg="${k}" ${meterOk(k)?'':'disabled'}>${meterOk(k)?k:svgI('lock')+k+`<small class="lvn">nível ${METERS[k].lvl}</small>`}</button>`).join('')}</div>
  ${mt.g?`<p class="muted" style="text-align:center">Conte em grupos de ${mt.g.replace(/\+/g,' + ')}.</p>`:''}
- <div class="row" style="justify-content:center"><button class="btn" data-act="tap">Bater o tempo (tap)</button></div></div>
+ <div class="row" style="justify-content:center"><button class="btn" data-act="tap">Bater o tempo</button></div></div>
  <div class="cont"><div><button class="btn main full" id="ptg" data-act="mtoggle">${M.on?'Parar':'Começar'}</button></div></div>`}
 function vProva(){if(S.block>BLOCKS.length)return `<div class="wrap"><button class="back" data-act="home">← Trilha</button><div class="card cele"><div class="big">${BLOCKS.length}/${BLOCKS.length}</div><h2>Trilha completa!</h2><p>Você chegou ao fim da Trilha da Bateria.</p></div></div>`;
  const b=S.block,B=BLOCKS[b-1],r=reqs(b),left=r.filter(x=>!x.ok).length;
