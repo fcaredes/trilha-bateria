@@ -1078,13 +1078,14 @@ function sfx(k){const c=actx();if(!c)return;try{const t=c.currentTime+.015;
   g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(v,t+d+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d+len);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+len+.05)};
  if(k==='tap'){note(1500,0,.04,.05,'sine',900);return}
  if(k==='open'){note(620,0,.1,.06,'sine',1150);return}
- /* acerto: arpejo maior que sobe rápido e abre num acorde brilhante, com caixa e prato da própria bateria */
- const win=(n,cr)=>{const fs=[783.99,1046.5,1318.5,1568,2093].slice(0,n);fs.forEach((f,i)=>{const d=i*.055,last=i===fs.length-1;
-   note(f,d,last?.6:.16,last?.2:.17,'triangle');note(f*2,d,last?.35:.08,.05);note(f*1.005,d,last?.5:.12,.06,'sawtooth')});
-  const e=(fs.length-1)*.055;note(fs[fs.length-2],e,.55,.1,'triangle');note(fs[fs.length-3],e,.55,.08,'triangle');
-  Bd.init(c);Bd.hit(c,t+e,{p:'S',d:.75});if(cr)Bd.hit(c,t+e,{p:'C',d:.55});Bd.hit(c,t+e,{p:'K',d:.8})};
- if(k==='ok'){buzz([15,30,25]);win(4,0);return}
- if(k==='combo'){buzz([15,25,15,25,40]);win(5,1);return}
+ /* acerto: marimba alegre (dó-mi-sol e a oitava) */
+ if(k==='ok'){buzz([15,30,25]);[[1046.5,0],[1318.5,.08],[1568,.16],[2093,.24]].forEach(([f,d],i)=>{note(f,d,i===3?.5:.25,.25,'sine');note(f*4,d,.05,.05,'sine')});return}
+ /* 3 seguidas: ta-dá de metais (serra com filtro que abre) */
+ if(k==='combo'){buzz([15,25,15,25,40]);const brass=(d,fs,len,v)=>{const f=c.createBiquadFilter(),g=c.createGain(),s=t+d;f.type='lowpass';f.Q.value=2;
+   f.frequency.setValueAtTime(500,s);f.frequency.exponentialRampToValueAtTime(4200,s+.07);f.frequency.exponentialRampToValueAtTime(1400,s+len);
+   g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.02);g.gain.setValueAtTime(v,s+len*.6);g.gain.exponentialRampToValueAtTime(.0001,s+len);f.connect(g).connect(c.destination);
+   fs.forEach(fr=>[0,6].forEach(dt=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.detune.value=dt;o.connect(f);o.start(s);o.stop(s+len+.05)}))};
+  brass(0,[523.25,659.25],.11,.07);brass(.13,[587.33,783.99,1046.5],.55,.09);return}
  /* erro: discreto, um "tum" grave e baixinho */
  if(k==='no'){note(196,0,.22,.07,'sine',165);return}
 }catch(e){}}
