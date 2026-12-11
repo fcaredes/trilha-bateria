@@ -16,11 +16,20 @@ Leia o CLAUDE.md. O app irmão "Trilha da Bateria" (https://fcaredes.github.io/t
 
 4. docs/firestore.rules: na lista hasOnly do placar, acrescente 'inst':
    hasOnly(['name','wk','xpw','xp','minw','mint','st','lv','upd','goal','req','inst'])
-   Avise o pai para publicar as regras pelo console do Firebase (Firestore → Regras → Publicar).
+   (As regras do console JÁ foram publicadas com 'inst' em 2026-12-11; só deixe o arquivo igual.)
 
 5. Praticar (pedido do pai): cada card (Escalas, Acordes, Técnicas, Bases…) abre uma tela com os exercícios em GRUPOS que abrem e fecham (acordeão), só um aberto por vez, o primeiro já aberto, com o número de itens e de dourados no cabeçalho do grupo. Agrupe por família (ex.: escalas por tipo, técnicas por grupo grp, acordes por tipo). Referência: vPrac/pracGroups/PCAT e o CSS .acc/.ag/.agh no index.html do app da bateria.
 
 6. Metrônomo: os botões de compasso bloqueados (cadeado + número) não podem vazar do botão: .hs com flex-wrap no metrônomo e svg do cadeado com 14px.
+
+7. Sons e animação de resposta (estilo Duolingo), iguais aos do app da bateria (copie de lá: actx, sfx, fbHead, PRAISE e o CSS que começa em "/* resposta no estilo Duolingo" no index.html da bateria):
+   - O som de acerto hoje usa M.ctx e fica mudo se o metrônomo nunca foi ligado. Crie actx() que cria/retoma o AudioContext no próprio toque, e use em chime() e fanfare().
+   - sfx(k): 'ok' = arpejo maior rápido (sol-dó-mi-sol, 55 ms entre notas) que abre num acorde brilhante; 'combo' (a partir de 3 acertos seguidos) = o mesmo com uma nota a mais em cima. Na bateria entram caixa, bumbo e prato no fim; na guitarra troque por um acorde de guitarra sintetizado (ou só o brilho). 'no' = uma nota grave única, curta e baixinha, sem descer (nada de "trombone triste": nunca punir). 'tap' (clique leve), 'open' (ao abrir card/grupo).
+   - Quiz e perguntas de ouvido: acerto → sfx('ok') ou 'combo'; erro → sfx('no'). Contador Q.cb de acertos seguidos (zera no erro).
+   - Acerto (com empolgação, curto, < 1 s): a barra sobe com mola; ícone verde que pula (escala 0→1,25→1), o ✓ se desenha, e 12 confetes coloridos (dourado, laranja, azul, verde) estouram em volta; título com elogio que varia ("Mandou bem!", "Isso aí!", "Certinho!", "Show de bola!", "Arrasou!") pula; selo dourado "N seguidas!" a partir de 3 (no quiz e nas perguntas de ouvido); a opção certa dá um pulinho com halo verde.
+   - Erro (sem destaque): a barra só aparece (fade), ✗ pequeno em vermelho sobre fundo #fde2e2, sem pulo nem balanço; "Quase!" e "A certa é: X" na cor do texto, não em vermelho.
+   - prefers-reduced-motion desliga as animações.
+   - Clique leve (sfx('tap')) nos botões de navegação, no despachante de cliques: conjunto TAPS (go, home, node, quit, close, next, qnext, again…), e sfx('open') em pcat/pgrp. Não pôr em botões que já tocam som (começar, ouvir, responder).
 
 Depois: aumente VERSION no sw.js, rode os testes, tire screenshots 390×844, passe pelo design-reviewer, e publique.
 ```
