@@ -49,7 +49,7 @@ O `index.html` é montado a partir de partes durante o desenvolvimento, mas o ar
 ## Pendências
 
 1. Publicado em https://fcaredes.github.io/trilha-bateria/ (repositório `fcaredes/trilha-bateria`, branch `main`). Para publicar de novo: aumentar `VERSION`, commit e `git push`. `docs/Modelos/` (apostilas) fica fora do git.
-2. **Regras do Firestore** com `'inst'` (`docs/firestore.rules`): o pai publica pelo console (não há `firebase` CLI nesta máquina).
+2. **Regras do Firestore** com `'inst'`: publicadas no console em 2026-12-11 (iguais a `docs/firestore.rules`). Mudou o arquivo → publicar de novo no console (não há `firebase` CLI; o Chrome do pai já está logado).
 3. **App da guitarra:** prompt pronto em `docs/mudancas-app-guitarra.md`.
 4. Currículo: viradas de samba/baião, drag paradiddle e double ratamacue esperam a transcrição da MCB (`docs/Modelos/mcb/`, páginas 31–91; mapa no fim de `docs/curriculo.md`).
 
