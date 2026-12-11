@@ -145,3 +145,13 @@ A transcrição feita pelo Codex está em `docs/Modelos/mcb/` (fora do repositó
 - **Rudimentos:** a MCB ensina os ornamentos como "apojatura simples/dupla" e de 3 e 4 notinhas (p. 52–58), sem os nomes da PAS. Não há *drag paradiddle* nem *double ratamacue* escritos; eles continuam fora, à espera da folha oficial da PAS.
 
 O *inverted flam tap* não aparece no índice da MCB. Ele continua dependendo da folha oficial da PAS.
+
+## Conferência com a Bossan (transcrição em `docs/Modelos/bossan/`, p. 30–160), 2026-12-11
+
+Cada levada do app foi comparada com as grades transcritas (script de comparação, ataques sem dinâmica).
+
+- **Iguais à Bossan:** rock em semínimas (p. 40), em colcheias (p. 34), bumbo no "e" (p. 35), bumbo antecipado (p. 36), chimbal em semicolcheias (p. 75), 6/8 (p. 95), samba: pés e condução (p. 97 e 158), samba com grupos de 3 na condução (p. 159, 4º exercício), baião: pés e chimbal (p. 160), chimbal aberto no "e" com o pé fechando no 1 (p. 126, ex. 1).
+- **Corrigidas para ficar iguais:** Disco (p. 152: chimbal fechado só no 1 e no 3, aberto nos contratempos, pé esquerdo fechando em cada tempo); claves de son 3:2 e 2:3 e de rumba 3:2 (p. 156–157: agora em 2/4, chimbal e bumbo nos tempos, clave no aro com a esquerda; antes o bumbo fazia o tumbao, que a Bossan não traz).
+- **Regra do pé esquerdo (p. 126):** chimbal aberto ("o") sempre fecha com o pé na nota seguinte; o app acrescenta esse pé sozinho (`hhClose`).
+- **Não estão na Bossan** (fonte é a da tabela de níveis acima): funk com ghost notes e caixa deslocada, balada, reggae, half-time, half-time shuffle e Purdie, bossa nova, jazz, 5/4 e 7/8, independência, linear.
+- **Ghost notes:** nas levadas com prato, sempre mão esquerda. Exceção da fonte: o samba tradicional na caixa (MCB p. 82) traz a manulação D E alternada escrita, então uma ghost cai na direita.
