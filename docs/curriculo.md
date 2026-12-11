@@ -134,10 +134,14 @@ A transcrição feita pelo Codex está em `docs/Modelos/mcb/` (fora do repositó
 | A bateria no pentagrama | 64 | Leitura de partitura de bateria |
 | Coordenação e independência | 71 | Independência (níveis 13–15) |
 | Ritmos populares nacionais e estrangeiros | 81 | Samba, baião, bossa e outros |
-| Modelos de breques e viradas; sugestões para solos | 89–90 | Viradas de samba e baião (ainda sem fonte); solos (nível 18) |
+| Modelos de breques e viradas; sugestões para solos | 89–90 | Breque 1 no app (`f22`); breques 2–12 ainda ilegíveis na transcrição; solos (nível 18) |
 
-**Pendente:** quando as páginas 31–91 estiverem transcritas:
-- conferir os ritmos populares (p. 81) e as viradas (p. 89) para as viradas de samba e de baião;
-- conferir as apojaturas (p. 52–56) para o drag paradiddle e o double ratamacue.
+**Lido em 2026-12-11** (transcrição do Codex em `docs/Modelos/mcb/`, as 91 páginas; o índice dela avisa que partes ainda estão `[INCERTO]`). As páginas abaixo são as do PDF.
+- **Entrou no app, com a MCB como fonte:**
+  - `sb5` *Samba tradicional na caixa* (p. 82): caixa em semicolcheias D E alternadas com acentos e ghost notes, bumbo nos tempos, chimbal de pé no contratempo; a MCB escreve ♩ = 112–126. Nível 11. As mãos vêm da apostila nota por nota (campo `hd` da levada).
+  - `bai4` *Baião na caixa* (p. 84): caixa `x.x.xx.x`, bumbo `x..x....`; ♩ = 104–108. Nível 7.
+  - `f22` *Breque: dois no bumbo e caixa* (p. 90, breque 1). Nível 6.
+- **Ainda não dá para usar:** os breques 2–12 (p. 90) e o samba cruzado, a escola de samba e o partido alto (p. 82) estão com as grades `[INCERTO]`. A MCB não traz viradas próprias de samba ou de baião: os breques da p. 90 são genéricos. As viradas `f7` (samba) e `f9` (baião) continuam como estão, à espera de fonte.
+- **Rudimentos:** a MCB ensina os ornamentos como "apojatura simples/dupla" e de 3 e 4 notinhas (p. 52–58), sem os nomes da PAS. Não há *drag paradiddle* nem *double ratamacue* escritos; eles continuam fora, à espera da folha oficial da PAS.
 
 O *inverted flam tap* não aparece no índice da MCB. Ele continua dependendo da folha oficial da PAS.

@@ -642,6 +642,11 @@ a{color:var(--pri);font-weight:700}
 @keyframes optOk{40%{transform:scale(1.06)}70%{transform:scale(.99)}}
 @media (prefers-reduced-motion:reduce){.act.good>div,.act.bad>div,.fbi,.fbi i,.fbc,.opt.right,.act.good .fbt{animation:none}.act.good .fbi svg path{animation:none;stroke-dashoffset:0}.fbi i{display:none}}
 
+/* cabeçalho do grupo: nome em cima, contagem embaixo */
+.agh .agt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.agh .agt b{flex:none;line-height:1.2}
+.agh .agt small{font-size:13px}
+
 </style>
 
 <div id="app"><div class="wrap"><p class="muted" style="padding-top:24px">Carregando a trilha…</p></div></div>
@@ -698,7 +703,9 @@ const G={
  dsc:{n:'Disco',sub:4,beats:4,b:'disco',bpm:[96,116],v:{H:'x.o.x.o.x.o.x.o.',S:'....x.......x...',K:'x...x...x...x...'},lead:'Bumbo em todo tempo e chimbal aberto no contratempo.'},
  dsp:{n:'Funk com caixa deslocada',sub:4,beats:4,b:'funk',bpm:[76,92],v:{H:'x.x.x.x.x.x.x.x.',S:'....x.........x.',K:'x.x.......x.....'},lead:'A segunda caixa sai do 4 e vai para o "e" do 4.'},
  s68:{n:'Levada em 6/8',sub:3,beats:2,meter:'6/8',b:'b68',bpm:[50,66],v:{H:'xxxxxx',S:'...x..',K:'x.....'},lead:'Seis colcheias por compasso, sentidas em 2 grupos de 3.'},
- sb4:{n:'Samba com mãos em grupos de 3',sub:4,beats:2,meter:'2/4',b:'samba',bpm:[84,112],v:{R:'x.xxx.xx',X:'.x...x..',K:'x..xx..x',P:'..x...x.'},lead:'Para andamentos rápidos: a mão direita toca 3 das 4 semicolcheias.'},
+ sb5:{n:'Samba tradicional na caixa',sub:4,beats:4,b:'samba',bpm:[96,120],v:{S:'XxXxXggXxXxXxXXx',K:'x...x...x...x...',P:'..x...x...x...x.'},hd:{S:'DEDEDEDEDEDEDEDE'},lead:'Da MCB (p. 82): caixa em semicolcheias alternando as mãos, com acentos e ghost notes; bumbo nos tempos e chimbal de pé no contratempo.'},
+bai4:{n:'Baião na caixa',sub:4,beats:2,meter:'2/4',b:'baiao',bpm:[84,108],v:{S:'x.x.xx.x',K:'x..x....'},lead:'Da MCB (p. 84): a caixa faz o desenho do baião e o bumbo, tum… tum.'},
+sb4:{n:'Samba com mãos em grupos de 3',sub:4,beats:2,meter:'2/4',b:'samba',bpm:[84,112],v:{R:'x.xxx.xx',X:'.x...x..',K:'x..xx..x',P:'..x...x.'},lead:'Para andamentos rápidos: a mão direita toca 3 das 4 semicolcheias.'},
  cl3:{n:'Clave 3:2 no aro',sub:4,beats:4,bars:2,b:'afro',bpm:[80,100],v:{X:'x.....x.....x.......x...x.......',R:r2('x.x.x.x.x.x.x.x.',2),K:r2('......x.....x...',2)},lead:'Primeiro compasso com 3 toques, segundo com 2.'},
  cl2:{n:'Clave 2:3 no aro',sub:4,beats:4,bars:2,b:'afro',bpm:[80,100],v:{X:'....x...x.......x.....x.....x...',R:r2('x.x.x.x.x.x.x.x.',2),K:r2('......x.....x...',2)},lead:'A mesma clave, começando pelo lado de 2.'},
  rmb:{n:'Clave de rumba 3:2',sub:4,beats:4,bars:2,b:'afro',bpm:[80,100],v:{X:'x.....x.......x.....x...x.......',H:r2('x.x.x.x.x.x.x.x.',2),K:r2('......x.....x...',2)},lead:'Na rumba, o 3º toque atrasa uma colcheia.'},
@@ -753,6 +760,7 @@ const FI={
  f4:{n:'Volta ao kit em semicolcheias',sub:4,p:'SSSSTTTTUUUUFFFF',bpm:[60,80],g:'rk5',lead:'Quatro em cada peça: caixa, tom 1, tom 2, surdo.'},
  f5:{n:'Meia virada',sub:4,p:'........SSTTUUFF',bpm:[70,90],g:'opn',lead:'A levada segue até o 2; a virada ocupa só o 3 e o 4.'},
  f6:{n:'Virada em crescendo',sub:4,p:'SSSSSSSSSSSSSSSS',dyn:1,bpm:[60,80],g:'bal',lead:'Comece bem baixinho e chegue forte no 4.'},
+ f22:{n:'Breque: dois no bumbo e caixa',sub:4,p:'K...K...SSSS.SS.',bpm:[70,96],g:'rk5',lead:'Da MCB (p. 90, breque 1): a levada para, bumbo no 1 e no 2, e a caixa responde no 3 e no 4.'},
  f7:{n:'Virada de samba',sub:4,beats:2,meter:'2/4',p:'SSSSTTFF',bpm:[72,96],g:'sb3',lead:'Dois tempos de virada e o samba volta.'},
  f8:{n:'Virada em tercinas',sub:3,p:'SSSTTTUUUFFF',bpm:[66,84],g:'shf',lead:'Três notas por tempo, descendo pelo kit.'},
  f9:{n:'Virada de baião',sub:4,beats:2,meter:'2/4',p:'SSTTUUFF',bpm:[76,96],g:'bai2',lead:'Semicolcheias descendo pelos tons, em 2 tempos.'},
@@ -795,7 +803,7 @@ const BLOCKS=[
   prova:['Toque simples e toque duplo na caixa, 1 min cada, a 80 bpm','Rock em colcheias por 1 minuto sem parar','A cada 4 compassos, a virada em colcheias, voltando sem atrasar']},
  {t:'Volta ao kit',d:'Paradiddle · bumbo no "e" · virada pelos tons e prato no 1',m:['pd'],g:['rk3','rk4'],f:['f3'],l:'l2',days:5,
   prova:['Paradiddle com acentos, 1 min a 80 bpm','As duas levadas com bumbo novo','Levada + volta ao kit + prato no 1, 4 vezes seguidas']},
- {t:'Semicolcheias',d:'Single stroke four e seven · chimbal em semicolcheias · virada em semicolcheias',m:['s4','s7'],g:['rk5','rk6'],f:['f4'],l:'l3',days:5,
+ {t:'Semicolcheias',d:'Single stroke four e seven · chimbal em semicolcheias · virada em semicolcheias',m:['s4','s7'],g:['rk5','rk6'],f:['f4','f22'],l:'l3',days:5,
   prova:['Single stroke four e seven a 60 bpm','Chimbal em semicolcheias por 1 min','Música com base: levada, virada em semicolcheias e prato']},
  {t:'Reggae e chimbal aberto',d:'Flam · chimbal aberto · condução · reggae one drop',m:['fl'],g:['opn','rid','reg'],f:['f5'],l:'l4',o:'hlf',days:5,
   prova:['Flam alternado a 70 bpm','Rock com chimbal aberto no "e" do 4','Mesma levada na condução','Reggae one drop por 1 min']},
@@ -803,7 +811,7 @@ const BLOCKS=[
   prova:['Toque duplo em semicolcheias a 80 bpm','Samba completo com a base por 2 minutos','Virada de samba a cada 4 compassos']},
  {t:'Dinâmica e ghost notes',d:'Flam accent e flam tap · funk com ghost notes · balada · virada em crescendo',m:['fa','ft'],g:['fnk','bal'],f:['f6'],days:10,
   prova:['Flam accent e flam tap a 70 bpm','Funk com ghost notes a 80 bpm, ghost notes bem baixinho','Balada com virada em crescendo']},
- {t:'Baião',d:'Paradiddle-diddle · baião: pés, chimbal e condução · virada de baião',m:['pdd'],g:['bai1','bai2','bai3'],f:['f9'],o:'est2',days:10,
+ {t:'Baião',d:'Paradiddle-diddle · baião: pés, chimbal e condução · virada de baião',m:['pdd'],g:['bai1','bai2','bai3','bai4'],f:['f9'],o:'est2',days:10,
   prova:['Paradiddle-diddle a 70 bpm','Baião com a base por 2 minutos, mão no chimbal e depois na condução','Virada de baião voltando no tempo']},
  {t:'Tercinas e shuffle',d:'Five stroke roll · tercinas · shuffle e half-time',m:['t3','fr'],g:['shf','hlf','hsh'],f:['f8'],l:'l5',o:'ret',days:10,
   prova:['Toque simples em tercinas e five stroke roll','Shuffle de 12 compassos com a base','Half-time shuffle com virada em tercinas']},
@@ -811,7 +819,7 @@ const BLOCKS=[
   prova:['Double paradiddle a 70 bpm','Bossa nova com a base por 2 minutos, bem baixinho','Virada leve e volta ao desenho do aro']},
  {t:'Disco e funk 2',d:'Drag e single drag tap · disco · caixa deslocada',m:['dr','sdt'],g:['dsc','dsp'],f:['f11'],o:'cxa',days:10,
   prova:['Drag e single drag tap a 70 bpm','Disco com chimbal aberto por 1 minuto','Funk com a caixa deslocada e virada com drag']},
- {t:'6/8 e samba 2',d:'Triple paradiddle · 6/8 · samba rápido',m:['tp'],g:['s68','sb4'],f:['f12'],l:'l7',days:10,
+ {t:'6/8 e samba 2',d:'Triple paradiddle · 6/8 · samba rápido',m:['tp'],g:['s68','sb4','sb5'],f:['f12'],l:'l7',days:10,
   prova:['Triple paradiddle a 70 bpm','Levada em 6/8 com virada','Samba em grupos de 3 a 100 bpm']},
  {t:'Afro-cubano',d:'Single ratamacue · clave 3:2 e 2:3 · rumba',m:['sr'],g:['cl3','cl2','rmb'],f:['f13'],o:'clv',days:10,
   prova:['Single ratamacue a 60 bpm','Clave 3:2 e 2:3 no aro com a condução','Dizer de ouvido se a clave é 3:2 ou 2:3']},
@@ -957,6 +965,7 @@ function mkBars(o,v){const cymAny=Object.keys(v).some(p=>PC[p]&&isCym(p)&&/[^.]/
   ORD.split('').forEach(p=>{const ch=(v[p]||'')[b*per+i];if(!ch||ch==='.')return;hs.push({p:p==='H'&&ch==='o'?'O':p,d:DYN[ch]||1})});
   /* mãos (destro): prato com a direita; caixa, aro e ghost notes com a esquerda quando a direita está num prato; sem prato na levada, tambor com a direita */
   const hand=hs.filter(h=>!PC[h.p].foot);hand.forEach(h=>{h.h=isCym(h.p)?'D':cymAny?'E':'D'});hs.filter(h=>PC[h.p].foot).forEach(h=>h.h='pé');
+  /* hd: mãos escritas na fonte, nota por nota (ex.: MCB), valem mais que a regra */if(o.hd)hand.forEach(h=>{const m=(o.hd[h.p]||'')[b*per+i];if(m==='D'||m==='E')h.h=m});
   bar.push(hs)}bars.push(bar)}return bars}
 function exGroove(id){const o=typeof id==='string'?(G[id]||S.comp.find(c=>c.id===id)):id;return{n:o.n,sub:o.sub,beats:o.beats,meter:o.meter||'4/4',b:o.b,bars:mkBars(o,grvV(o))}}
 function tokHit(tok,p){if(!tok||tok==='-')return null;let d=1,gr=null;if(tok[0]==='>'){d=1.45;tok=tok.slice(1)}if('frz'.includes(tok[0])&&tok.length>1){gr=tok[0];tok=tok.slice(1)}return{p,d,h:tok,gr}}
@@ -1412,10 +1421,10 @@ function pracGroups(k){const st={m:'rud',g:'grv',f:'fil'}[k],D={g:id=>G[id]||S.c
 function vPrac(){if(UI.pfull)return vPracFull();
  if(!UI.pcat)return `<div class="wrap"><h1 style="font-size:32px;margin-top:8px">Praticar</h1><p class="muted" style="margin:4px 0 0">Toque livre, no andamento que quiser. A rotina guiada fica no Treino do dia, na Trilha.</p>
   <div class="pgrid">${Object.keys(PCAT).map(k=>{const n=k==='q'?'':(k==='g'?unlocked('g').length+S.comp.length:unlocked(k).length)+' liberados';return `<button class="pcard" data-act="${k==='q'?'popen':'pcat'}" data-arg="${k==='q'?'q:':k}"><span class="pic">${svgI(PCAT[k].ic)}</span><b>${PCAT[k].n}</b><small>${PCAT[k].d}</small>${n?`<small class="pn">${n}</small>`:''}</button>`}).join('')}</div></div>`;
- const k=UI.pcat,{st,D,grp}=pracGroups(k),keys=Object.keys(grp);if(!keys.includes(UI.pgrp))UI.pgrp=keys[0];
+ const k=UI.pcat,{st,D,grp}=pracGroups(k),keys=Object.keys(grp);/* UI.pgrp: null = ainda não escolhido (abre o primeiro); '' = todos fechados */if(UI.pgrp==null||(UI.pgrp!==''&&!keys.includes(UI.pgrp)))UI.pgrp=keys[0];
  return `<div class="wrap"><div class="pfh"><button class="x" data-act="pcat" data-arg="" aria-label="Voltar para Praticar">${svgI('x')}</button><h2>${PCAT[k].n}</h2></div>
  ${keys.length?'':'<p class="muted">Ainda nada liberado aqui. Siga a Trilha!</p>'}
- <div class="acc">${keys.map(g=>{const op=UI.pgrp===g,ids=grp[g],dn=ids.filter(id=>S[st][id]).length;return `<div class="ag${op?' op':''}"><button class="agh" data-act="pgrp" data-arg="${esc(g)}" aria-expanded="${op}"><span class="pi">${svgI(PCAT[k].ic)}</span><b>${esc(g)}</b><small>${ids.length} ${{g:'levadas',m:'rudimentos',f:'viradas'}[k]} · ${dn} dourad${k==='m'?'os':'as'}</small><span class="chev" aria-hidden="true">▾</span></button>
+ <div class="acc">${keys.map(g=>{const op=UI.pgrp===g,ids=grp[g],dn=ids.filter(id=>S[st][id]).length;return `<div class="ag${op?' op':''}"><button class="agh" data-act="pgrp" data-arg="${esc(g)}" aria-expanded="${op}"><span class="pi">${svgI(PCAT[k].ic)}</span><span class="agt"><b>${esc(g)}</b><small>${ids.length} ${{g:'levadas',m:'rudimentos',f:'viradas'}[k]} · ${dn} dourad${k==='m'?'os':'as'}</small></span><span class="chev" aria-hidden="true">▾</span></button>
   ${op?`<div class="list">${ids.map(id=>`<button class="item" data-act="popen" data-arg="${k}:${id}"><span>${esc(D(id).n)}</span><span class="tag ${S[st][id]?'ok':''}">${S[st][id]?'dourad'+(k==='m'?'o':'a'):'praticar'}</span></button>`).join('')}</div>`:''}</div>`}).join('')}</div></div>`}
 function vPracFull(){const ex=P.ex;return `<div class="wrap pf"><div class="pfh"><button class="x" data-act="pexit" aria-label="Voltar">${svgI('x')}</button><h2>${esc(ex.n)}</h2></div>
  ${playerHTML()}
@@ -1668,7 +1677,7 @@ function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><la
 let taps=[];
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();playerStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.pcat=null}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);maybeStreak()},
+ go:v=>{M.stop();playerStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.pcat=null;UI.pgrp=null}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);maybeStreak()},
  lvo:v=>{UI.lvo=UI.lvo||{};UI.lvo[v]=!UI.lvo[v];render()},
  home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
  streak:()=>showStreak(false),
