@@ -1,0 +1,12 @@
+tests/out/
+tests/*.wav
+__pycache__/
+.DS_Store
+docs/Modelos/
+
+docs/Modelos/
+tests/out/
+tests/*.wav
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+__pycache__/
