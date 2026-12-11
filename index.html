@@ -727,13 +727,13 @@ const RU={
  s1:{n:'Toque simples',pas:'Single stroke roll',sub:2,st:'D E D E D E D E',bpm:[60,90],lead:'Mão direita, mão esquerda, uma de cada vez. Mesma altura e mesma força.'},
  s2:{n:'Toque duplo',pas:'Double stroke roll',sub:2,st:'D D E E D D E E',bpm:[60,84],lead:'Duas com a direita, duas com a esquerda. A segunda nota sai do rebote.'},
  pd:{n:'Paradiddle',pas:'Single paradiddle',sub:4,st:'>D E D D >E D E E >D E D D >E D E E',bpm:[60,84],lead:'D E D D · E D E E. Acento no começo de cada grupo.'},
- s4:{n:'Single stroke four',pas:'Single stroke four',sub:6,st:'D E D >E - - E D E >D - - D E D >E - - E D E >D - -',bpm:[50,70],lead:'Três notas rápidas e a quarta com acento.'},
- s7:{n:'Single stroke seven',pas:'Single stroke seven',sub:6,st:'D E D E D E >D - - - - - E D E D E D >E - - - - -',bpm:[50,70],lead:'Seis notas rápidas e a sétima com acento, no tempo.'},
+ s4:{n:'Single stroke four',pas:'Single stroke four',sub:6,st:'D E D E - - E D E D - - D E D E - - E D E D - -',bpm:[50,70],lead:'Três notas rápidas (tercina) e a quarta no contratempo. Mão alternando: começa com a direita, depois com a esquerda.'},
+ s7:{n:'Single stroke seven',pas:'Single stroke seven',sub:6,st:'D E D E D E D - - - - - E D E D E D E - - - - -',bpm:[50,70],lead:'Seis notas rápidas e a sétima no tempo seguinte.'},
  fl:{n:'Flam',pas:'Flam',sub:2,st:'fD - fE - fD - fE -',bpm:[60,80],lead:'A mão de cima toca forte; a outra, baixinho, um instante antes: "flam".'},
- fa:{n:'Flam accent',pas:'Flam accent',sub:3,st:'fD E D fE D E fD E D fE D E',bpm:[60,80],lead:'Em tercinas: flam, toque, toque.'},
- ft:{n:'Flam tap',pas:'Flam tap',sub:4,st:'fD D fE E fD D fE E fD D fE E fD D fE E',bpm:[56,76],lead:'Flam e um toque com a mesma mão.'},
+ fa:{n:'Flam accent',pas:'Flam accent',sub:3,st:'>fD E D >fE D E >fD E D >fE D E',bpm:[60,80],lead:'Em tercinas: flam, toque, toque.'},
+ ft:{n:'Flam tap',pas:'Flam tap',sub:4,st:'>fD D >fE E >fD D >fE E >fD D >fE E >fD D >fE E',bpm:[56,76],lead:'Flam e um toque com a mesma mão.'},
  dr:{n:'Drag',pas:'Drag',sub:2,st:'rD - rE - rD - rE -',bpm:[60,80],lead:'Duas notas de enfeite bem juntas antes da nota principal.'},
- sdt:{n:'Single drag tap',pas:'Single drag tap',sub:2,st:'>rD E >rE D >rD E >rE D',bpm:[60,80],lead:'Drag com acento e um toque simples.'},
+ sdt:{n:'Single drag tap',pas:'Single drag tap',sub:2,st:'rD >E rE >D rD >E rE >D',bpm:[60,80],lead:'Drag e um toque com acento, com a outra mão.'},
  fr:{n:'Five stroke roll',pas:'Five stroke roll',sub:4,st:'D D E E >D - - - E E D D >E - - -',bpm:[60,80],lead:'Dois duplos e um toque com acento.'},
  t3:{n:'Toque simples em tercinas',pas:'Single stroke (tercinas)',sub:3,st:'>D E D >E D E >D E D >E D E',bpm:[60,84],lead:'Três notas por tempo. A mão que começa troca a cada tempo.'},
  s2r:{n:'Toque duplo rápido',pas:'Double stroke open roll',sub:4,st:'D D E E D D E E D D E E D D E E',bpm:[60,90],lead:'Toque duplo em semicolcheias. Deixe a baqueta quicar.'},
@@ -745,10 +745,13 @@ const RU={
  bz:{n:'Rulo de pressão',pas:'Multiple bounce roll',sub:4,st:'zD zE zD zE zD zE zD zE zD zE zD zE zD zE zD zE',bpm:[60,72],lead:'Aperte de leve a baqueta na pele e deixe ela quicar várias vezes.'},
  sv:{n:'Seven stroke roll',pas:'Seven stroke roll',sub:4,st:'D D E E D D >E - E E D D E E >D -',bpm:[60,80],lead:'Três duplos e um toque com acento.'},
  nn:{n:'Nine stroke roll',pas:'Nine stroke roll',sub:4,st:'D D E E D D E E >D - - - - - - -',bpm:[60,80],lead:'Quatro duplos e um toque com acento.'},
- fpd:{n:'Flam paradiddle',pas:'Flam paradiddle',sub:4,st:'fD E D D fE D E E fD E D D fE D E E',bpm:[56,76],lead:'O paradiddle com flam na primeira nota.'},
- swt:{n:'Swiss army triplet',pas:'Swiss army triplet',sub:3,st:'fD D E fD D E fD D E fD D E',bpm:[60,80],lead:'Flam, direita, esquerda, em tercinas.'},
- ptf:{n:'Pataflafla',pas:'Pataflafla',sub:4,st:'fD E D fE fD E D fE fD E D fE fD E D fE',bpm:[50,70],lead:'Flam na primeira e na última nota de cada grupo de 4.'},
- fpdd:{n:'Flam paradiddle-diddle',pas:'Flam paradiddle-diddle',sub:3,st:'fD E D D E E fD E D D E E',bpm:[56,76],lead:'O paradiddle-diddle com flam na primeira nota.'},
+ fpd:{n:'Flam paradiddle',pas:'Flam paradiddle',sub:4,st:'>fD E D D >fE D E E >fD E D D >fE D E E',bpm:[56,76],lead:'O paradiddle com flam na primeira nota.'},
+ swt:{n:'Swiss army triplet',pas:'Swiss army triplet',sub:3,st:'>fD D E >fD D E >fD D E >fD D E',bpm:[60,80],lead:'Flam, direita, esquerda, em tercinas.'},
+ ptf:{n:'Pataflafla',pas:'Pataflafla',sub:4,st:'>fD E D >fE >fD E D >fE >fD E D >fE >fD E D >fE',bpm:[50,70],lead:'Flam na primeira e na última nota de cada grupo de 4.'},
+ fpdd:{n:'Flam paradiddle-diddle',pas:'Flam paradiddle-diddle',sub:3,st:'>fD E D D E E >fD E D D E E',bpm:[56,76],lead:'O paradiddle-diddle com flam na primeira nota.'},
+ ift:{n:'Inverted flam tap',pas:'Inverted flam tap',sub:4,st:'>fD E >fE D >fD E >fE D >fD E >fE D >fD E >fE D',bpm:[50,70],lead:'Flam e um toque com a OUTRA mão (no flam tap era a mesma). Acento em cada flam.'},
+ drt:{n:'Double ratamacue',pas:'Double ratamacue',sub:6,st:'rD - - rD E D >E - - - - - rE - - rE D E >D - - - - -',bpm:[50,66],lead:'Dois drags e três notas rápidas; a última, com acento, cai no tempo.'},
+ dpd:{n:'Drag paradiddle',pas:'Drag paradiddle #1',sub:4,st:'>D - rD E D D >E - rE D E E >D - rD E D D >E - rE D E E >D - rD E D D >E - rE D E E >D - rD E D D >E - rE D E E',bpm:[50,70],lead:'Um toque com acento, depois o paradiddle com drag na primeira nota: D · (EE)D E D D.'},
  sw8:{n:'Toque simples em swing',pas:'Single stroke (swing)',sub:3,st:'D - E D - E D - E D - E',bpm:[90,120],lead:'Colcheias balançadas: longa-curta, longa-curta.'}
 };
 /* Viradas: uma letra de peça por casinha ("." pausa). Mãos em toque simples começando com a direita, a não ser que "st" diga outra coisa.
@@ -821,17 +824,17 @@ const BLOCKS=[
   prova:['Drag e single drag tap a 70 bpm','Disco com chimbal aberto por 1 minuto','Funk com a caixa deslocada e virada com drag']},
  {t:'6/8 e samba 2',d:'Triple paradiddle · 6/8 · samba rápido',m:['tp'],g:['s68','sb4','sb5'],f:['f12'],l:'l7',days:10,
   prova:['Triple paradiddle a 70 bpm','Levada em 6/8 com virada','Samba em grupos de 3 a 100 bpm']},
- {t:'Afro-cubano',d:'Single ratamacue · clave 3:2 e 2:3 · rumba',m:['sr'],g:['cl3','cl2','rmb'],f:['f13'],o:'clv',days:10,
+ {t:'Afro-cubano',d:'Single ratamacue · clave 3:2 e 2:3 · rumba',m:['sr','drt'],g:['cl3','cl2','rmb'],f:['f13'],o:'clv',days:10,
   prova:['Single ratamacue a 60 bpm','Clave 3:2 e 2:3 no aro com a condução','Dizer de ouvido se a clave é 3:2 ou 2:3']},
  {t:'Independência',d:'Six stroke roll · bumbo e caixa lendo linhas',m:['six'],g:['ind1','ind2'],f:['f14'],l:'l6',days:10,
   prova:['Six stroke roll a 70 bpm','As duas levadas de independência sem parar','Ler uma linha nova que o coordenador escolher no app']},
  {t:'Rulos',d:'Rulo de pressão · seven e nine stroke roll · levada com rulo',m:['bz','sv','nn'],g:['rul'],f:['f15'],days:10,
   prova:['Rulo de pressão de 8 tempos, crescendo e diminuindo','Seven e nine stroke roll a 70 bpm','Levada com rulo e virada com rulo']},
- {t:'Pés',d:'Flam paradiddle · bumbo em semicolcheias · bumbo entre as mãos',m:['fpd'],g:['pes'],f:['f17'],days:10,
+ {t:'Pés',d:'Flam paradiddle · bumbo em semicolcheias · bumbo entre as mãos',m:['fpd','dpd'],g:['pes'],f:['f17'],days:10,
   prova:['Flam paradiddle a 66 bpm','Bumbo em semicolcheias por 1 minuto a 70 bpm','Virada com bumbo entre as mãos']},
  {t:'Shuffle 2',d:'Swiss army triplet · shuffle com ghost notes · virada com flams',m:['swt'],g:['pur'],f:['f16'],days:10,
   prova:['Swiss army triplet a 70 bpm','Shuffle com ghost notes a 80 bpm','Virada com flams pelo kit']},
- {t:'Linear',d:'Pataflafla · grooves lineares · virada linear',m:['ptf'],g:['lin1','lin2'],f:['f18','f19'],days:10,
+ {t:'Linear',d:'Pataflafla · grooves lineares · virada linear',m:['ptf','ift'],g:['lin1','lin2'],f:['f18','f19'],days:10,
   prova:['Pataflafla a 60 bpm','Os dois grooves lineares a 80 bpm','Virada linear voltando para a levada']},
  {t:'Jazz',d:'Flam paradiddle-diddle e swing · condução de jazz · comping',m:['fpdd','sw8'],g:['jz','jzc'],f:['f20'],days:10,
   prova:['Flam paradiddle-diddle e toque simples em swing','Condução de jazz com comping por 2 minutos','Solo de 4 compassos e volta para a condução']},
@@ -848,7 +851,7 @@ const BAS={rock:{p:['Am','F','C','G'],bpm:90},pop:{p:['C','G','Am','F'],bpm:84},
 const CT={Am:[9,0,4],F:[5,9,0],C:[0,4,7],G:[7,11,2],Em:[4,7,11],Dm:[2,5,9],Dm7:[2,5,9,0],Am7:[9,0,4,7],A7:[9,1,4,7],D7:[2,6,9,0],E7:[4,8,11,2]};
 
 /* famílias da lista PAS (para agrupar no Praticar e no quiz) */
-const FAM={s1:'Rulos',s2:'Rulos',s4:'Rulos',s7:'Rulos',s2r:'Rulos',fr:'Rulos',six:'Rulos',bz:'Rulos',sv:'Rulos',nn:'Rulos',pd:'Paradiddles',pdd:'Paradiddles',dp:'Paradiddles',tp:'Paradiddles',fl:'Flams',fa:'Flams',ft:'Flams',fpd:'Flams',swt:'Flams',ptf:'Flams',fpdd:'Flams',dr:'Drags',sdt:'Drags',sr:'Drags'};
+const FAM={s1:'Rulos',s2:'Rulos',s4:'Rulos',s7:'Rulos',s2r:'Rulos',fr:'Rulos',six:'Rulos',bz:'Rulos',sv:'Rulos',nn:'Rulos',pd:'Paradiddles',pdd:'Paradiddles',dp:'Paradiddles',tp:'Paradiddles',fl:'Flams',fa:'Flams',ft:'Flams',fpd:'Flams',swt:'Flams',ptf:'Flams',fpdd:'Flams',dr:'Drags',sdt:'Drags',sr:'Drags',drt:'Drags',dpd:'Drags',ift:'Flams'};
 
 const METERS={'4/4':{n:4,u:4,acc:[2,0,0,0],lvl:1},'2/4':{n:2,u:4,acc:[2,0],lvl:5},'3/4':{n:3,u:4,acc:[2,0,0],lvl:5},'6/8':{n:6,u:8,acc:[2,0,0,1,0,0],lvl:11,g:'3+3'},'5/4':{n:5,u:4,acc:[2,0,1,0,0],lvl:19,g:'2+3'},'7/8':{n:7,u:8,acc:[2,0,1,0,1,0,0],lvl:19,g:'2+2+3'}};
 const meterOk=k=>S.block>=METERS[k].lvl;

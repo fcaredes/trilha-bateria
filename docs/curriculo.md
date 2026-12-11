@@ -117,7 +117,7 @@ Afinar a bateria, montar e regular o kit e tocar músicas gravadas de verdade. *
 
 ## Nota da implementação (2026-12-10)
 
-Ficaram fora do app, por enquanto, o *inverted flam tap*, o *double ratamacue* e o *drag paradiddle*: o manulado exato não foi conferido na folha oficial da PAS, e a regra da casa é não inventar. Entram quando a folha for conferida. No lugar deles: pataflafla (17) e flam paradiddle-diddle com toque simples em swing (18).
+Conferidos na folha oficial da PAS (`docs/Modelos/pas-rudiments.pdf`, PAS 1984) em 2026-12-11 e incluídos: *double ratamacue* (PAS nº 39) no nível 12, *drag paradiddle #1* (nº 36) no nível 15 e *inverted flam tap* (nº 29) no nível 17. Pataflafla (17) e flam paradiddle-diddle com toque simples em swing (18) continuam.
 
 ## MCB — Método Completo de Bateria (transcrição em andamento, 2026-12-10)
 
@@ -155,3 +155,12 @@ Cada levada do app foi comparada com as grades transcritas (script de comparaç�
 - **Regra do pé esquerdo (p. 126):** chimbal aberto ("o") sempre fecha com o pé na nota seguinte; o app acrescenta esse pé sozinho (`hhClose`).
 - **Não estão na Bossan** (fonte é a da tabela de níveis acima): funk com ghost notes e caixa deslocada, balada, reggae, half-time, half-time shuffle e Purdie, bossa nova, jazz, 5/4 e 7/8, independência, linear.
 - **Ghost notes:** nas levadas com prato, sempre mão esquerda. Exceção da fonte: o samba tradicional na caixa (MCB p. 82) traz a manulação D E alternada escrita, então uma ghost cai na direita.
+
+## Conferência com a folha oficial da PAS (`docs/Modelos/pas-rudiments.pdf`), 2026-12-11
+
+Todos os rudimentos do app foram comparados com a folha (manulação, acentos e figuras).
+
+- **Corrigidos:** single stroke four e single stroke seven não têm acento na PAS (tirado); single drag tap tem o acento no toque, não no drag (corrigido); flam accent, flam tap, flam paradiddle, swiss army triplet, pataflafla e flam paradiddle-diddle têm acento em cada flam (acrescentado).
+- **Incluídos:** inverted flam tap (lR L rL R, acento nos flams), double ratamacue (llR llR L R L, os três últimos em tercina e acento no último), drag paradiddle #1 (R llR L R R, acento no primeiro; cada grupo dura 3 colcheias, então o exercício tem 3 compassos).
+- **Iguais à PAS:** toque simples, toque duplo, paradiddle, double e triple paradiddle, paradiddle-diddle, flam, drag, five, six, seven e nine stroke roll, multiple bounce roll, single ratamacue.
+- **Diferença de escrita mantida:** a PAS escreve paradiddle-diddle e double paradiddle em semicolcheias; o app usa tercinas (mesma manulação e acentos), como no nível de 6/8.
