@@ -960,7 +960,11 @@ const M={ctx:null,on:false,bpm:60,sub:1,step:0,next:0,t:null,cb:null,tone:null,m
 const DYN={x:1,X:1.45,g:.22,o:1};
 const isCym=p=>'HORC'.includes(p);
 function grvV(o){if(o.lin){const v={};[...o.lin].forEach((p,i)=>{v[p]=v[p]||'.'.repeat(o.lin.length);v[p]=v[p].slice(0,i)+'x'+v[p].slice(i+1)});return v}return o.v}
-function mkBars(o,v){const cymAny=Object.keys(v).some(p=>PC[p]&&isCym(p)&&/[^.]/.test(v[p])),per=o.sub*o.beats,n=Math.max(...Object.values(v).map(s=>s.length))/per,bars=[];
+/* chimbal aberto: o pé esquerdo fecha na próxima nota do chimbal (Bossan, p. 126: "O" abre, "+" fecha) */
+function hhClose(v){const H=v.H||'';if(!H.includes('o'))return v;const n=H.length;let P=(v.P||'').padEnd(n,'.').split('');
+ for(let i=0;i<n;i++)if(H[i]==='o')for(let k=1;k<=n;k++){const j=(i+k)%n;if(H[j]!=='.'){if(H[j]!=='o'&&P[j]==='.')P[j]='x';break}}
+ return Object.assign({},v,{P:P.join('')})}
+function mkBars(o,v){v=hhClose(v);const cymAny=Object.keys(v).some(p=>PC[p]&&isCym(p)&&/[^.]/.test(v[p])),per=o.sub*o.beats,n=Math.max(...Object.values(v).map(s=>s.length))/per,bars=[];
  for(let b=0;b<n;b++){const bar=[];for(let i=0;i<per;i++){const hs=[];
   ORD.split('').forEach(p=>{const ch=(v[p]||'')[b*per+i];if(!ch||ch==='.')return;hs.push({p:p==='H'&&ch==='o'?'O':p,d:DYN[ch]||1})});
   /* mãos (destro): prato com a direita; caixa, aro e ghost notes com a esquerda quando a direita está num prato; sem prato na levada, tambor com a direita */
@@ -1264,15 +1268,17 @@ function buildRev(id){const t=REV[id],fin=(a,i)=>i===a.length-1?{pass:'rev',rev:
  else if(id==='vir')steps=shuffle(unlocked('f')).slice(0,3).map((x,i,a)=>Object.assign({t:'play',title:'Virada '+(i+1)+' de 3',lead:FI[x].n+'.',kind:'fil',id:x,bpm:FI[x].bpm[1],laps:2,ex:FI[x].n},fin(a,i)));
  else steps=[...Array(6)].map((_,i,a)=>{const e=pick(['est2','ret','clv','hlf','cxa']);return Object.assign({t:'ear',title:'Pergunta '+(i+1)+' de 6',e},earQ(e),fin(a,i))});
  return{k:'w:'+id,title:t,steps}}
-function openNode(k,from){if(k==='v'){UI.view='prova';UI.les=null;render();window.scrollTo(0,0);return}
+function openNode(k,from){if(UI.view==='home'&&!UI.les&&!from)UI.trailY=window.scrollY;if(k==='v'){UI.view='prova';UI.les=null;render();window.scrollTo(0,0);return}
  M.stop();document.querySelectorAll('.conf').forEach(e=>e.remove());const L=buildLesson(k);Object.assign(L,{i:0,phase:'ready',gain:0,done:false,from:from||''});if(k==='q')L.quiz=makeQuiz();UI.les=L;setStep();render();window.scrollTo(0,0);
  if(!S.earTip){S.earTip=1;save();modal(`<div class="card cele" style="padding-top:18px">${earSVG()}<h2>Proteja seus ouvidos</h2><p>Bateria passa fácil de 100 dB. Use protetor de ouvido para tocar, de preferência o de músico, que não abafa o som.</p><div class="row"><button class="btn main full" data-act="close">Combinado</button></div></div>`)}}
 const PRAISE=['Mandou bem!','Isso aí!','Certinho!','Show de bola!','Arrasou!'];
 function fbHead(ok,i,sub,cb){const rays=ok?Array.from({length:12},(_,k)=>`<i style="--a:${k*30+(k%2?8:0)}deg;--r:${k%3?-62:-46}px"></i>`).join(''):'';
  return `<div class="fbh"><span class="fbi">${rays}<svg viewBox="0 0 24 24"><path d="${ok?'M5 12.5l4.5 4.5L19 7.5':'M7.5 7.5l9 9M16.5 7.5l-9 9'}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="fbt">${ok?PRAISE[i%PRAISE.length]:'Quase!'}${cb>=3?`<span class="fbc">${cb} seguidas!</span>`:''}</p>${sub?`<p class="fbs">${sub}</p>`:''}</div></div>`}
+/* "ver": repete a sequência tantas vezes quantos tempos tem o compasso (4/4 → 4, 3/4 → 3, 6/8 → 6; 2/4 → 4) */
+function seeLaps(s){const ex=s.kind==='rud'?exRud(s.id):s.kind==='fil'?exFill(s.id):s.kind==='ler'?exLine(s.id,s.li||0):exGroove(s.id);const n=+String(ex.meter||'4/4').split('/')[0]||4;return n<3?n*2:n}
 function setStep(){const L=UI.les,s=L.steps[L.i];L.max=Math.max(L.max||0,L.i);L.ea=null;L.phase=s.t==='info'||s.t==='earx'||s.t==='warm'?'info':'ready';
  if(s.t==='ear')setTimeout(()=>{if(UI.les===L&&L.steps[L.i]===s)earPlay(s.play)},350);
- if(s.t==='see'||s.t==='play')setupPlayer(Object.assign({},s,{demo:s.t==='see',onEnd:()=>{L.phase=s.t==='see'?'seen':'judge';renderAct()}}))}
+ if(s.t==='see'||s.t==='play')setupPlayer(Object.assign({},s,{demo:s.t==='see',laps:s.t==='see'?seeLaps(s):s.laps,onEnd:()=>{L.phase=s.t==='see'?'seen':'judge';renderAct()}}))}
 function gold(L,st,id,w){if(!S[st][id]){S[st][id]=1;addXP(5,w);L.gain+=5;L.gold=true}}
 function passStep(){const L=UI.les,s=L.steps[L.i];chime();if(P.res!=null&&s.id)S.best[s.kind+':'+s.id]=Math.max(S.best[s.kind+':'+s.id]||0,P.res);
  if(s.pass==='rud')gold(L,'rud',s.id,'Mãos: '+RU[s.id].n);if(s.pass==='grv')gold(L,'grv',s.id,'Levada: '+G[s.id].n);if(s.pass==='fil')gold(L,'fil',s.id,'Virada: '+FI[s.id].n);
@@ -1675,11 +1681,13 @@ let pinOk=null;
 function askPin(title,ok){pinOk=ok;modal(`<div class="card"><h2>${title}</h2><label for="pinx">Senha do coordenador</label><input id="pinx" type="password" inputmode="numeric" maxlength="6" placeholder="4 a 6 números"><div id="perr" class="err"></div><div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn main" data-act="pinok">Confirmar</button></div></div>`);
  setTimeout(()=>{const i=$('pinx');i&&i.focus()},50)}
 let taps=[];
+/* volta para a altura da trilha de onde a lição foi aberta */
+function backTrail(){if(UI.trailY!=null){const y=UI.trailY;UI.trailY=null;window.scrollTo(0,y)}else scrollCur()}
 /* ---------- ações ---------- */
 const A={
- go:v=>{M.stop();playerStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.pcat=null;UI.pgrp=null}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')scrollCur();else window.scrollTo(0,0);maybeStreak()},
+ go:v=>{M.stop();playerStop();if((v==='disputa'||v==='pais')&&UI.dsp)UI.dsp.first=1;if(v==='prac'){UI.pfull=false;UI.pcat=null;UI.pgrp=null}UI.view=v;UI.les=null;if(v!=='pais')UI.parent=false;render();if(v==='home')backTrail();else{UI.trailY=null;window.scrollTo(0,0)}maybeStreak()},
  lvo:v=>{UI.lvo=UI.lvo||{};UI.lvo[v]=!UI.lvo[v];render()},
- home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;scrollCur();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
+ home:()=>{M.stop();const L=UI.les;UI.jd=L&&L.done?L.k:null;UI.les=null;UI.view='home';render();UI.jd=null;backTrail();if(document.querySelector('.nw.pop'))setTimeout(maybeStreak,1500);else maybeStreak()},
  streak:()=>showStreak(false),
  node:k=>openNode(k),pnode:k=>openNode(k,'prova'),
  quit:()=>modal(`<div class="card"><h2>Sair da lição?</h2><p class="muted">Os minutos que você já tocou continuam valendo.</p><div class="row"><button class="btn" data-act="quitok">Sair</button><button class="btn main" data-act="close">Continuar lição</button></div></div>`),
@@ -1688,7 +1696,7 @@ const A={
   L.phase='run';P.res=null;renderAct();const le=document.querySelector('.les');if(le)le.classList.add('going');
   if(s.t==='see'){const ld=document.querySelector('.les .lead');if(ld)ld.textContent='O app toca e acende cada peça no tempo. Você só olha e escuta.'}playerStart()},
  rewatch:()=>{if(!demoBefore())return;playerStop();UI.les.i--;setStep();render();A.pgo()},
- pstop:()=>{playerStop();P.res=null;UI.les.phase='ready';render()},
+ pstop:()=>{playerStop();P.res=null;const L=UI.les;L.phase=L.steps[L.i].t==='see'?'seen':'ready';render()},
  again:()=>{UI.les.phase='ready';P.res=null;render()},
  pass:()=>passStep(),next:()=>nextStep(),
  skipgo:()=>{nextStep();if(UI.les&&!UI.les.done&&UI.les.phase==='ready')A.pgo()},
